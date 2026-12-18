@@ -18,7 +18,7 @@ jobs:
           java-version: '25'
           cache: 'gradle'
       - run: chmod +x ./gradlew
-      - run: ./gradlew :worldedit-bukkit:shadowJar --no-daemon
+      - run: ./gradlew :worldedit-bukkit:shadowJar --no-daemon --refresh-dependencies
       - id: rel
         run: |
           JAR=$(find . -path "*/build/libs/FastAsyncWorldEdit-*.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" ! -name "*-dev.jar" | head -n 1)
